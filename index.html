@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>MRBD Feature Test</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <section id="screen-menu" class="screen active" data-screen="menu">
+      <h1>Feature Test</h1>
+      <ul class="menu">
+        <li class="focusable" data-target="input">Input / D-pad</li>
+        <li class="focusable" data-target="storage">Storage</li>
+        <li class="focusable" data-target="imu">Motion &amp; Orientation</li>
+        <li class="focusable" data-target="geo">Geolocation</li>
+        <li class="focusable" data-target="info">Device Info</li>
+        <li class="focusable" data-target="dino">Dino Game</li>
+        <li class="focusable" data-target="weather">Weather</li>
+        <li class="focusable" data-target="waypoint">Waypoint</li>
+        <li class="focusable" data-target="stars">Starfield</li>
+      </ul>
+      <p class="hint">↑↓ navigate · Enter select</p>
+    </section>
+
+    <section id="screen-input" class="screen" data-screen="input">
+      <h2>Input</h2>
+      <div class="big" id="input-key">—</div>
+      <p>Last key: <span id="input-last">none</span></p>
+      <p>Press count: <span id="input-count">0</span></p>
+      <button class="focusable back" data-back>Back (Esc)</button>
+    </section>
+
+    <section id="screen-storage" class="screen" data-screen="storage">
+      <h2>Storage</h2>
+      <p>localStorage counter: <span id="ls-count">0</span></p>
+      <p>sessionStorage counter: <span id="ss-count">0</span></p>
+      <ul class="menu">
+        <li class="focusable" id="ls-inc">Increment local</li>
+        <li class="focusable" id="ss-inc">Increment session</li>
+        <li class="focusable" id="clear-all">Clear all</li>
+        <li class="focusable back" data-back>Back</li>
+      </ul>
+    </section>
+
+    <section id="screen-imu" class="screen" data-screen="imu">
+      <h2>Motion / Orientation</h2>
+      <div class="grid">
+        <div>α (yaw)</div><div id="imu-alpha">—</div>
+        <div>β (pitch)</div><div id="imu-beta">—</div>
+        <div>γ (roll)</div><div id="imu-gamma">—</div>
+        <div>accel x</div><div id="imu-ax">—</div>
+        <div>accel y</div><div id="imu-ay">—</div>
+        <div>accel z</div><div id="imu-az">—</div>
+      </div>
+      <p id="imu-status" class="status">Press Start to request permission</p>
+      <ul class="menu">
+        <li class="focusable" id="imu-start">Start</li>
+        <li class="focusable" id="imu-stop">Stop</li>
+        <li class="focusable back" data-back>Back</li>
+      </ul>
+    </section>
+
+    <section id="screen-geo" class="screen" data-screen="geo">
+      <h2>Geolocation</h2>
+      <p>Lat: <span id="geo-lat">—</span></p>
+      <p>Lon: <span id="geo-lon">—</span></p>
+      <p>Accuracy: <span id="geo-acc">—</span> m</p>
+      <p id="geo-status" class="status">Press Get location</p>
+      <ul class="menu">
+        <li class="focusable" id="geo-get">Get location</li>
+        <li class="focusable" id="geo-watch">Toggle watch</li>
+        <li class="focusable back" data-back>Back</li>
+      </ul>
+    </section>
+
+    <section id="screen-weather" class="screen" data-screen="weather">
+      <h2>Weather</h2>
+      <div id="wx-days" class="wx-days"></div>
+      <div class="wx-main">
+        <div id="wx-metric-label" class="wx-metric-label">—</div>
+        <div id="wx-value" class="wx-value">—</div>
+        <div id="wx-date" class="wx-date">—</div>
+      </div>
+      <p id="wx-status" class="status">Loading…</p>
+      <p class="hint">← → day · ↑ ↓ metric · Enter refresh · Esc back</p>
+    </section>
+
+    <section id="screen-stars" class="screen" data-screen="stars">
+      <canvas id="stars-canvas" width="536" height="500"></canvas>
+      <p id="stars-hud" class="hint">—</p>
+    </section>
+
+    <section id="screen-waypoint" class="screen" data-screen="waypoint">
+      <h2>Waypoint</h2>
+      <svg id="wp-dial" class="wp-dial" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" stroke="#333" stroke-width="2" fill="none"/>
+        <text x="100" y="22" text-anchor="middle" fill="#888" font-size="14">N</text>
+        <text x="100" y="188" text-anchor="middle" fill="#888" font-size="14">S</text>
+        <text x="14"  y="105" text-anchor="middle" fill="#888" font-size="14">W</text>
+        <text x="186" y="105" text-anchor="middle" fill="#888" font-size="14">E</text>
+        <g id="wp-needle" transform="rotate(0 100 100)">
+          <polygon points="100,22 86,110 100,96 114,110" fill="#ffeb3b"/>
+          <circle cx="100" cy="100" r="5" fill="#ffeb3b"/>
+        </g>
+      </svg>
+      <div class="wp-info">
+        <div id="wp-dist" class="wp-dist">—</div>
+        <div id="wp-bearing" class="wp-bearing">—</div>
+      </div>
+      <ul class="menu wp-menu">
+        <li class="focusable" id="wp-set">Set waypoint here</li>
+        <li class="focusable" id="wp-clear">Clear waypoint</li>
+      </ul>
+      <p id="wp-status" class="status">—</p>
+    </section>
+
+    <section id="screen-dino" class="screen" data-screen="dino">
+      <h2>Dino</h2>
+      <canvas id="dino-canvas" width="536" height="360"></canvas>
+      <p class="hint" id="dino-hint">↑ / Enter jump · ↓ duck · Esc back</p>
+    </section>
+
+    <section id="screen-info" class="screen" data-screen="info">
+      <h2>Device Info</h2>
+      <p>Viewport: <span id="info-vp">—</span></p>
+      <p>UA: <span id="info-ua" class="small">—</span></p>
+      <p>Online: <span id="info-online">—</span></p>
+      <button class="focusable back" data-back>Back</button>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
